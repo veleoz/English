@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ira — English for Careers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--dark:#0a1f12;--green:#1a5c32;--lime:#aadd00;--white:#fff}
+body{font-family:'Inter',sans-serif;background:var(--dark);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 16px 60px}
+
+.avatar-wrap{position:relative;margin-bottom:16px}
+.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#1a5c32,#2a7a42);display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid rgba(170,221,0,0.4)}
+.avatar-dot{position:absolute;bottom:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--lime);border:2px solid var(--dark)}
+.name{font-size:22px;font-weight:800;color:#fff;text-align:center;margin-bottom:4px}
+.handle{font-size:13px;color:rgba(170,221,0,0.8);text-align:center;margin-bottom:8px;font-weight:500}
+.tagline{font-size:13px;color:rgba(255,255,255,0.5);text-align:center;margin-bottom:28px;line-height:1.5;max-width:280px}
+
+.links{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.link-btn{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);transition:all .18s;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.link-btn:hover{border-color:var(--lime);background:rgba(170,221,0,0.07)}
+.link-btn.primary{background:var(--lime);border-color:var(--lime)}
+.link-btn.primary:hover{opacity:.9}
+.link-btn.primary .link-title{color:#0a1f12}
+.link-btn.primary .link-sub{color:rgba(10,31,18,0.6)}
+.link-btn.primary .link-icon{background:rgba(10,31,18,0.12);color:#0a1f12}
+.link-btn.primary .link-arrow{color:rgba(10,31,18,0.3)}
+.link-icon{width:36px;height:36px;border-radius:8px;background:rgba(170,221,0,0.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.link-text{flex:1;text-align:left}
+.link-title{font-size:14px;font-weight:600;color:#fff;line-height:1.2}
+.link-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+.link-arrow{font-size:16px;color:rgba(255,255,255,0.25)}
+
+.section-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(170,221,0,0.5);margin-bottom:10px;width:100%;max-width:400px}
+.cards{width:100%;max-width:400px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px}
+.mini-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;text-align:center}
+.mini-card-icon{font-size:22px;margin-bottom:6px}
+.mini-card-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.mini-card-sub{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.4}
+.footer{font-size:11px;color:rgba(255,255,255,0.2);text-align:center;margin-top:8px}
+.footer span{color:rgba(170,221,0,0.4)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.modal{background:#0f2b1a;border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:28px 24px 40px;border-top:2px solid rgba(170,221,0,0.3);position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.5);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif}
+.modal-close:hover{background:rgba(255,255,255,0.15);color:#fff}
+.modal-badge{display:inline-block;background:var(--lime);color:#0a1f12;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:12px}
+.modal-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.2}
+.modal-title span{color:var(--lime)}
+.modal-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:24px;line-height:1.5}
+.modal-divider{height:1px;background:linear-gradient(to right,rgba(170,221,0,0.3),transparent);margin-bottom:20px}
+
+/* Exercise styles inside modal */
+.ex-block{margin-bottom:24px}
+.ex-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(170,221,0,0.6);margin-bottom:10px}
+.ex-q{background:rgba(255,255,255,0.04);border-radius:8px;padding:12px 14px;border:1px solid rgba(255,255,255,0.08);margin-bottom:10px}
+.ex-q-text{font-size:13px;font-weight:600;color:#fff;margin-bottom:8px;line-height:1.5}
+
+/* odd one out */
+.word-row{display:flex;flex-wrap:wrap;gap:7px}
+.word-btn{font-size:12px;font-weight:600;padding:7px 13px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.word-btn:hover{border-color:var(--lime);color:var(--lime)}
+.word-btn.correct{background:rgba(170,221,0,0.15);border-color:var(--lime);color:var(--lime)}
+.word-btn.wrong{background:rgba(255,80,80,0.1);border-color:rgba(255,100,100,0.4);color:rgba(255,150,150,1)}
+.hint{font-size:11px;color:rgba(170,221,0,0.7);margin-top:7px;font-style:italic;display:none;padding-left:2px}
+.hint.show{display:block}
+
+/* match */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.match-col-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:6px}
+.match-item{font-size:12px;font-weight:500;padding:8px 12px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:#fff;cursor:pointer;transition:all .15s;text-align:left;font-family:'Inter',sans-serif;width:100%;margin-bottom:5px}
+.match-item:hover{border-color:var(--lime);color:var(--lime)}
+.match-item.selected{border-color:var(--lime);background:rgba(170,221,0,0.1);color:var(--lime)}
+.match-item.matched{border-color:rgba(170,221,0,0.4);background:rgba(170,221,0,0.08);color:var(--lime);cursor:default}
+.match-item.wrong{border-color:rgba(255,100,100,0.4);background:rgba(255,80,80,0.08);color:rgba(255,150,150,1)}
+.match-result{font-size:12px;color:var(--lime);font-weight:600;margin-top:8px;display:none}
+.match-result.show{display:block}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{font-size:11px;font-weight:500;padding:5px 11px;border-radius:20px;border:1.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.chip:hover{border-color:var(--lime);color:var(--lime)}
+.chip.used{opacity:.25;cursor:not-allowed}
+.ans-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(170,221,0,0.5);margin-bottom:5px}
+.answer-line{min-height:34px;border-bottom:1.5px solid rgba(170,221,0,0.25);font-size:12px;color:#fff;padding:4px;display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.answer-chip{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;background:rgba(170,221,0,0.12);color:var(--lime);border:1.5px solid rgba(170,221,0,0.35);cursor:pointer;font-family:'Inter',sans-serif}
+.answer-chip:hover{background:rgba(255,80,80,0.1);border-color:rgba(255,100,100,0.35);color:rgba(255,150,150,1)}
+
+/* interview builder */
+.step-row{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:4px;background:var(--lime);color:#0a1f12;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(170,221,0,0.6);margin-bottom:2px}
+.step-text{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.step-example{font-size:11px;font-style:italic;color:var(--lime);margin-top:5px;padding:7px 10px;background:rgba(170,221,0,0.07);border-radius:6px;border-left:2px solid var(--lime)}
+.try-btn{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:9px 18px;border-radius:6px;background:var(--lime);color:#0a1f12;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;margin-top:4px}
+.try-btn:hover{opacity:.85}
+.answer-area{margin-top:12px;display:none}
+.answer-area.show{display:block}
+.answer-textarea{width:100%;min-height:72px;border:1.5px solid rgba(170,221,0,0.25);border-radius:8px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:12px;resize:vertical;outline:none;background:rgba(255,255,255,0.04);color:#fff;transition:border-color .15s}
+.answer-textarea::placeholder{color:rgba(255,255,255,0.25)}
+.answer-textarea:focus{border-color:var(--lime)}
+.char-count{font-size:10px;color:rgba(255,255,255,0.25);text-align:right;margin-top:3px}
+
+/* tg button in modal */
+.tg-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:10px;background:var(--lime);color:#0a1f12;font-size:14px;font-weight:700;text-decoration:none;margin-top:24px;transition:opacity .15s;font-family:'Inter',sans-serif;border:none;cursor:pointer}
+.tg-btn:hover{opacity:.88}
+
+/* multiple choice */
+.mc-item{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);margin-bottom:6px;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif}
+.mc-item:hover{border-color:var(--lime)}
+.mc-item.correct{border-color:var(--lime);background:rgba(170,221,0,0.1)}
+.mc-item.wrong{border-color:rgba(255,100,100,0.4);background:rgba(255,80,80,0.08)}
+.mc-letter{font-size:11px;font-weight:700;color:rgba(170,221,0,0.6);min-width:16px;margin-top:1px}
+.mc-text{font-size:12px;color:rgba(255,255,255,0.8);line-height:1.5}
+.mc-item.correct .mc-text{color:var(--lime)}
+.mc-item.wrong .mc-text{color:rgba(255,150,150,1)}
+
+/* textarea exercise */
+.write-area{width:100%;min-height:64px;border:1.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:12px;resize:vertical;outline:none;background:rgba(255,255,255,0.04);color:#fff;transition:border-color .15s;margin-top:6px}
+.write-area::placeholder{color:rgba(255,255,255,0.2)}
+.write-area:focus{border-color:var(--lime)}
+</style>
+</head>
+<body>
+
+<div class="avatar-wrap">
+  <div class="avatar">👩‍🏫</div>
+  <div class="avatar-dot"></div>
+</div>
+<div class="name">Ira Stanislavovna</div>
+<div class="handle">@IraStanislavovna</div>
+<div class="tagline">English for people who are tired of starting over.<br>Interviews · Career · Confidence.</div>
+
+<div class="links" style="margin-bottom:16px">
+  <a href="https://t.me/IraStanislavovna" class="link-btn primary" target="_blank">
+    <div class="link-icon">✈️</div>
+    <div class="link-text">
+      <div class="link-title">Write me in Telegram</div>
+      <div class="link-sub">Book a free 15-min intro call</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+</div>
+
+<div class="section-label">What I offer</div>
+<div class="links">
+  <button class="link-btn" onclick="openModal('interview')">
+    <div class="link-icon">🎯</div>
+    <div class="link-text">
+      <div class="link-title">Interview Preparation</div>
+      <div class="link-sub">Speak clearly. Get hired. B2–C1 level.</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </button>
+  <button class="link-btn" onclick="openModal('business')">
+    <div class="link-icon">💼</div>
+    <div class="link-text">
+      <div class="link-title">Business English</div>
+      <div class="link-sub">Emails, meetings, presentations.</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </button>
+  <button class="link-btn" onclick="openModal('workbook')">
+    <div class="link-icon">📘</div>
+    <div class="link-text">
+      <div class="link-title">Speak with Confidence</div>
+      <div class="link-sub">Free sample exercises · B2–C1</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </button>
+</div>
+
+<div class="section-label">Why it works</div>
+<div class="cards">
+  <div class="mini-card"><div class="mini-card-icon">🧠</div><div class="mini-card-title">No textbooks</div><div class="mini-card-sub">We fix exactly what blocks you</div></div>
+  <div class="mini-card"><div class="mini-card-icon">⚡</div><div class="mini-card-title">Fast results</div><div class="mini-card-sub">Real language from lesson one</div></div>
+  <div class="mini-card"><div class="mini-card-icon">🌍</div><div class="mini-card-title">Online · Flexible</div><div class="mini-card-sub">Any timezone · $25/hour</div></div>
+  <div class="mini-card"><div class="mini-card-icon">😄</div><div class="mini-card-title">No boring lessons</div><div class="mini-card-sub">Humour included, always</div></div>
+</div>
+<div class="footer">made with ♥ · <span>@IraStanislavovna</span></div>
+
+<!-- ═══════════════ MODAL: INTERVIEW ═══════════════ -->
+<div class="overlay" id="modal-interview" onclick="closeOnOverlay(event,'interview')">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('interview')">✕</button>
+  <div class="modal-badge">EN · B2–C1</div>
+  <div class="modal-title">Interview <span>Preparation</span></div>
+  <div class="modal-sub">Practice real interview questions. Build confidence before the call.</div>
+  <div class="modal-divider"></div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 1 — Multiple choice</div>
+    <div class="ex-q">
+      <div class="ex-q-text">Which sentence is correct?</div>
+      <div class="mc-item" onclick="checkMC(this,false,'mc1')"><span class="mc-letter">A</span><span class="mc-text">I used to work on two launches at the moment.</span></div>
+      <div class="mc-item" onclick="checkMC(this,true,'mc1')" id="mc1-correct"><span class="mc-letter">B</span><span class="mc-text">I am working on two launches at the moment.</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'mc1')"><span class="mc-letter">C</span><span class="mc-text">I work on two launches yesterday.</span></div>
+    </div>
+    <div class="ex-q">
+      <div class="ex-q-text">Which phrase means "to recover from a difficult situation"?</div>
+      <div class="mc-item" onclick="checkMC(this,true,'mc2')"><span class="mc-letter">A</span><span class="mc-text">get over</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'mc2')"><span class="mc-letter">B</span><span class="mc-text">take over</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'mc2')"><span class="mc-letter">C</span><span class="mc-text">be over</span></div>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 2 — Build your answer</div>
+    <div class="ex-q">
+      <div class="ex-q-text">💬 "Tell me about a time you had to set priorities under pressure."</div>
+      <div class="chips">
+        <span class="chip" onclick="addChip(this,'ia1')">In fact</span>
+        <span class="chip" onclick="addChip(this,'ia1')">I was in charge of</span>
+        <span class="chip" onclick="addChip(this,'ia1')">the deadline depended on</span>
+        <span class="chip" onclick="addChip(this,'ia1')">I focused on</span>
+        <span class="chip" onclick="addChip(this,'ia1')">Over time</span>
+      </div>
+      <div class="ans-label">Your answer:</div>
+      <div class="answer-line" id="ia1"></div>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 3 — Interview builder</div>
+    <div class="ex-q">
+      <div class="ex-q-text">💬 "What did you use to do, and what are you focusing on now?"</div>
+      <div class="step-row" style="margin-top:10px">
+        <div class="step-num">1</div>
+        <div><div class="step-label">Context — used to</div><div class="step-example">I used to work mainly on… / In the past, I was in charge of…</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div><div class="step-label">Now — present continuous</div><div class="step-example">Right now I am focusing on… / At the moment I am working with…</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div><div class="step-label">Result — fixed expression</div><div class="step-example">Over time I have learned… / In fact, this experience helped me…</div></div>
+      </div>
+      <button class="try-btn" onclick="this.nextElementSibling.classList.toggle('show')">✏️ Write my answer</button>
+      <div class="answer-area">
+        <textarea class="answer-textarea" placeholder="Start with Step 1: I used to…" oninput="wc(this)"></textarea>
+        <div class="char-count">0 / 180 words</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://t.me/IraStanislavovna" class="tg-btn" target="_blank">✈️ Book a lesson — Telegram</a>
+</div>
+</div>
+
+<!-- ═══════════════ MODAL: BUSINESS ENGLISH ═══════════════ -->
+<div class="overlay" id="modal-business" onclick="closeOnOverlay(event,'business')">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('business')">✕</button>
+  <div class="modal-badge">EN · B2–C1</div>
+  <div class="modal-title">Business <span>English</span></div>
+  <div class="modal-sub">Real vocabulary for real work situations. Emails, meetings, decisions.</div>
+  <div class="modal-divider"></div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 1 — Language bank</div>
+    <div class="ex-q">
+      <div class="ex-q-text">Match the expression with its meaning.</div>
+      <div class="match-grid" id="mg-business">
+        <div>
+          <div class="match-col-title">Expression</div>
+          <button class="match-item" onclick="selectMatch(this,'b1')" data-pair="b1">focus on</button>
+          <button class="match-item" onclick="selectMatch(this,'b2')" data-pair="b2">in charge of</button>
+          <button class="match-item" onclick="selectMatch(this,'b3')" data-pair="b3">over time</button>
+          <button class="match-item" onclick="selectMatch(this,'b4')" data-pair="b4">collect feedback</button>
+        </div>
+        <div>
+          <div class="match-col-title">Meaning</div>
+          <button class="match-item" onclick="selectMatch(this,'b3')" data-pair="b3">gradually</button>
+          <button class="match-item" onclick="selectMatch(this,'b1')" data-pair="b1">concentrate on</button>
+          <button class="match-item" onclick="selectMatch(this,'b4')" data-pair="b4">gather responses</button>
+          <button class="match-item" onclick="selectMatch(this,'b2')" data-pair="b2">responsible for</button>
+        </div>
+      </div>
+      <div class="match-result" id="mr-business">🎉 All correct!</div>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 2 — Reading + retelling</div>
+    <div class="ex-q">
+      <div class="ex-q-text" style="font-style:italic;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:12px">Mila is a product specialist. She defines the product vision, collects user feedback and helps the team set priorities. Over the years, Mila has learned that communication matters as much as technical skill. She used to think that a good manager simply gave instructions. Now she knows that real progress depends on listening and explaining priorities in time.</div>
+      <div class="ex-q-text">Answer in 1–2 sentences:</div>
+      <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:4px">What did Mila use to think about management?</div>
+      <textarea class="write-area" placeholder="She used to think that…"></textarea>
+      <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:4px">What does she know now?</div>
+      <textarea class="write-area" placeholder="Now she knows that…"></textarea>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 3 — Personal response</div>
+    <div class="ex-q">
+      <div class="ex-q-text">Which part of Mila's work is closest to your experience or future goals?</div>
+      <textarea class="write-area" placeholder="Write 3–4 sentences using words from the text…" style="min-height:72px"></textarea>
+    </div>
+  </div>
+
+  <a href="https://t.me/IraStanislavovna" class="tg-btn" target="_blank">✈️ Book a lesson — Telegram</a>
+</div>
+</div>
+
+<!-- ═══════════════ MODAL: WORKBOOK ═══════════════ -->
+<div class="overlay" id="modal-workbook" onclick="closeOnOverlay(event,'workbook')">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('workbook')">✕</button>
+  <div class="modal-badge">EN · B2–C1</div>
+  <div class="modal-title">Speak with <span>Confidence</span></div>
+  <div class="modal-sub">Sample exercises from the printable workbook. Grammar, puzzles, vocabulary.</div>
+  <div class="modal-divider"></div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 1 — Find the odd one out</div>
+
+    <div class="ex-q">
+      <div class="ex-q-text">Group 1 — Product terms</div>
+      <div class="word-row">
+        <button class="word-btn" onclick="checkOdd(this,false)">roadmap</button>
+        <button class="word-btn" onclick="checkOdd(this,false)">backlog</button>
+        <button class="word-btn" onclick="checkOdd(this,false)">launch</button>
+        <button class="word-btn" onclick="checkOdd(this,true)">in love</button>
+      </div>
+      <div class="hint">"in love" — personal expression, not a product term ✓</div>
+    </div>
+
+    <div class="ex-q">
+      <div class="ex-q-text">Group 2 — Fixed expressions</div>
+      <div class="word-row">
+        <button class="word-btn" onclick="checkOdd(this,false)">on purpose</button>
+        <button class="word-btn" onclick="checkOdd(this,false)">on the way</button>
+        <button class="word-btn" onclick="checkOdd(this,false)">on the phone</button>
+        <button class="word-btn" onclick="checkOdd(this,true)">feature</button>
+      </div>
+      <div class="hint">"feature" — product vocab, others are "on + noun" expressions ✓</div>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 2 — Grammar: choose the form</div>
+    <div class="ex-q">
+      <div class="ex-q-text">Which option is correct?</div>
+      <div style="margin-top:4px;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:6px">1. We arrive ___ time for the interview.</div>
+      <div class="mc-item" onclick="checkMC(this,true,'wb1')"><span class="mc-letter">A</span><span class="mc-text">on</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'wb1')"><span class="mc-letter">B</span><span class="mc-text">in</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'wb1')"><span class="mc-letter">C</span><span class="mc-text">over</span></div>
+      <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:6px">2. Which collocation is natural?</div>
+      <div class="mc-item" onclick="checkMC(this,false,'wb2')"><span class="mc-letter">A</span><span class="mc-text">define feedback</span></div>
+      <div class="mc-item" onclick="checkMC(this,true,'wb2')"><span class="mc-letter">B</span><span class="mc-text">collect feedback</span></div>
+      <div class="mc-item" onclick="checkMC(this,false,'wb2')"><span class="mc-letter">C</span><span class="mc-text">launch priorities</span></div>
+    </div>
+  </div>
+
+  <div class="ex-block">
+    <div class="ex-label">Exercise 3 — Mini writing</div>
+    <div class="ex-q">
+      <div class="ex-q-text">Write 80–100 words about your work style. Include: 2 product words · 1 "on" expression · 1 example of Present Continuous · 1 sentence with "used to"</div>
+      <textarea class="write-area" placeholder="I am currently working on… / I used to…" style="min-height:80px"></textarea>
+    </div>
+  </div>
+
+  <a href="https://t.me/IraStanislavovna" class="tg-btn" target="_blank">✈️ Get the full workbook — Telegram</a>
+</div>
+</div>
+
+<script>
+// MODAL
+function openModal(id){document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('open');document.body.style.overflow=''}
+function closeOnOverlay(e,id){if(e.target===e.currentTarget)closeModal(id)}
+
+// ODD ONE OUT
+function checkOdd(btn,isOdd){
+  const btns=btn.closest('.ex-q').querySelectorAll('.word-btn');
+  btns.forEach(b=>b.disabled=true);
+  if(isOdd){btn.classList.add('correct');btn.closest('.ex-q').querySelector('.hint').classList.add('show')}
+  else{btn.classList.add('wrong');btns.forEach(b=>{if(b!==btn)b.classList.add('correct')});btn.closest('.ex-q').querySelector('.hint').classList.add('show')}
+}
+
+// MATCH
+let sel=null;
+function selectMatch(el,pair){
+  if(el.classList.contains('matched'))return;
+  if(!sel){sel=el;el.classList.add('selected')}
+  else{
+    if(sel.dataset.pair===pair&&sel!==el){
+      sel.classList.remove('selected');sel.classList.add('matched');el.classList.add('matched');
+      const prev=sel;sel=null;
+      const grid=el.closest('.match-grid');
+      if(grid&&[...grid.querySelectorAll('.match-item')].every(i=>i.classList.contains('matched'))){
+        const r=grid.nextElementSibling;if(r&&r.classList.contains('match-result'))r.classList.add('show');
+      }
+    }else{
+      sel.classList.remove('selected');sel.classList.add('wrong');el.classList.add('wrong');
+      const s=sel;setTimeout(()=>{s.classList.remove('wrong');el.classList.remove('wrong')},600);sel=null;
+    }
+  }
+}
+
+// MULTIPLE CHOICE
+const mcDone={};
+function checkMC(el,isCorrect,group){
+  if(mcDone[group])return;mcDone[group]=true;
+  const items=el.closest('.ex-q').querySelectorAll('.mc-item');
+  items.forEach(i=>i.style.pointerEvents='none');
+  if(isCorrect)el.classList.add('correct');
+  else{el.classList.add('wrong');items.forEach(i=>{if(i!==el&&i.querySelector('.mc-letter').textContent===String.fromCharCode(65+[...items].indexOf(i))){}});
+    // find correct
+    el.classList.add('wrong');
+  }
+}
+
+// CHIPS
+function addChip(chip,targetId){
+  if(chip.classList.contains('used'))return;
+  chip.classList.add('used');
+  const t=document.getElementById(targetId);
+  const ac=document.createElement('span');
+  ac.className='answer-chip';ac.textContent=chip.textContent;
+  ac.onclick=()=>{chip.classList.remove('used');t.removeChild(ac)};
+  t.appendChild(ac);
+}
+
+// WORD COUNT
+function wc(ta){
+  const words=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+  ta.nextElementSibling.textContent=words+' / 180 words';
+}
+</script>
+</body>
+</html>
